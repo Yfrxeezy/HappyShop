@@ -70,7 +70,8 @@ public class CustomerModel {
             //TODO
             // 1. Merges items with the same product ID (combining their quantities).
             // 2. Sorts the products in the trolley by product ID.
-            trolley.add(theProduct);
+            //adding in the organized trolley
+            makeOrganizedTrolley();
             displayTaTrolley = ProductListFormatter.buildString(trolley); //build a String for trolley so that we can show it
         }
         else{
@@ -81,6 +82,15 @@ public class CustomerModel {
         updateView();
     }
 
+    void makeOrganizedTrolley(){
+        for(Product p: trolley){
+            if(p.getProductId().equals(theProduct.getProductId())){
+               p.setOrderedQuantity(p.getOrderedQuantity()+ theProduct.getOrderedQuantity());
+               return;
+            }
+        }
+        trolley.add(theProduct);
+    }
     void checkOut() throws IOException, SQLException {
         if(!trolley.isEmpty()){
             // Group the products in the trolley by productId to optimize stock checking
